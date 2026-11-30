@@ -227,7 +227,10 @@ static uint8_t write_register(uint16_t address, uint16_t value)
     case 0x0013u: if (value != 1u) return MODBUS_EXCEPTION_VALUE; command = APP_CLOSE; app_value = 0; break;
     case 0x0014u: if (value != 1u) return MODBUS_EXCEPTION_VALUE; command = APP_MUTE; app_value = 0; break;
     case 0x0020u:
-        if (value > 1000u) return MODBUS_EXCEPTION_VALUE;
+        /* 协议单位 0.1℃；与应用层 APP_TEMP_MIN/MAX_CENTI 保持一致 (4.0~80.0℃)。 */
+        if (value < (uint16_t)(APP_TEMP_MIN_CENTI / 10) ||
+            value > (uint16_t)(APP_TEMP_MAX_CENTI / 10))
+            return MODBUS_EXCEPTION_VALUE;
         command = APP_SET_TEMP;
         app_value = (int32_t)value * 10; /* 协议0.1℃转为应用0.01℃ */
         break;

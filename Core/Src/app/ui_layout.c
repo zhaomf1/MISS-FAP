@@ -233,12 +233,15 @@ static int allowed(uint8_t i)
 {
     inc_phase_t ph = s_view.run.phase;
     switch(i) {
-    case FOCUS_TEMPERATURE: return ph == INC_IDLE;
+    case FOCUS_TEMPERATURE:
+        /* 延迟=N 时孵育完成后可直接改温度, 无需先按停止;
+         * 设置过延迟时仍按原流程锁定, 直到延迟/降温/保存结束。 */
+        return ph == INC_IDLE ||
+               (ph == INC_FINISHED && s_view.run.delay_s == 0);
     case FOCUS_TIME: return ph == INC_IDLE;
     case FOCUS_DELAY: return ph == INC_IDLE || ph == INC_RUNNING;
     case FOCUS_START: return ph == INC_IDLE && s_view.temp.online &&
-                   s_view.temp.valid && !s_view.temp.alarm && s_view.temp.target_valid &&
-                   s_view.at_temperature;
+                   s_view.temp.valid && !s_view.temp.alarm && s_view.temp.target_valid;
     case FOCUS_STOP: return incubator_model_active(&s_view.run) ||
                    ph == INC_FINISHED || ph == INC_ERROR;           /* 停止：运行中、已完成或出错时可操作 */
     case FOCUS_DOOR: return s_view.door != MOTOR_OPENING &&
@@ -746,6 +749,9 @@ static void begin_temperature_edit(void)
     /* 首次设定尚无目标值时，以当前有效温度作为编辑初值，避免从 00.0℃ 开始。 */
     s_draft = s_view.temp.target_valid ? s_view.run.target_centi :
               s_view.temp.valid ? s_view.temp.pv_centi : s_view.run.target_centi;
+    /* PV/旧目标可能落在 4~80℃ 之外，进入编辑时先钳到允许范围。 */
+    if(s_draft < APP_TEMP_MIN_CENTI) s_draft = APP_TEMP_MIN_CENTI;
+    if(s_draft > APP_TEMP_MAX_CENTI) s_draft = APP_TEMP_MAX_CENTI;
     s_digit_index = 2;
     s_edit = 1;
 }
@@ -848,6 +854,17 @@ void ui_layout_key(uint32_t key)
     /* 蜂鸣时确认键优先消音，避免焦点位置影响报警操作。 */
     if(key == KEY_OK && s_view.run.buzzer) {
         activate_mute_control();
+        /* 延迟=N 的孵育结束时: 第一次 OK 只消音, 焦点回到温度;
+         * 等 App 确认消音后, 第二次 OK 即可直接进入温度编辑, 不需要先按停止。 */
+        if(s_view.run.phase == INC_FINISHED && s_view.run.delay_s == 0) {
+            s_edit = 0;
+            s_focus_index = FOCUS_TEMPERATURE;
+            /* 乐观更新本地快照: 第二次 OK 立即进入温度编辑,
+             * 不必等下一次 App 快照刷新 (消音命令仍在正常排队)。 */
+            s_view.run.buzzer = 0;
+            focus_update();
+            printf("[ui] mute requested, focus -> TEMPERATURE for direct edit\r\n");
+        }
         return;
     }
     if(s_edit) {

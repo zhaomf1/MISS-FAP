@@ -1,5 +1,4 @@
 miss-fap\lv_font_ui_font.o: ../Core/Src/font/lv_font_ui_font.c
-miss-fap\lv_font_ui_font.o: ../Core/Src/font/lv_font_ui_font.h
 miss-fap\lv_font_ui_font.o: ../Middleware/LVGL/lvgl.h
 miss-fap\lv_font_ui_font.o: ../Middleware/LVGL/include/lvgl/lvgl.h
 miss-fap\lv_font_ui_font.o: ../Middleware/LVGL/include/lvgl/lv_version.h
@@ -227,7 +226,6 @@ miss-fap\lv_font_ui_font.o: ../Middleware/LVGL/include/lvgl/api_map/lv_api_map_v
 miss-fap\lv_font_ui_font.o: ../Middleware/LVGL/include/lvgl/api_map/lv_api_map_v9_3.h
 miss-fap\lv_font_ui_font.o: ../Middleware/LVGL/include/lvgl/api_map/lv_api_map_v9_4.h
 miss-fap\lv_font_ui_font.o: ../Middleware/LVGL/include/lvgl/api_map/lv_api_map_v9_5.h
-miss-fap\lv_font_ui_font.o: ../Middleware/LVGL/lvgl.h
 miss-fap\lv_font_ui_font.o: ../Middleware/LVGL/lvgl.h
 miss-fap\lv_font_ui_font.o: ../Middleware/LVGL/lvgl.h
 miss-fap\lv_font_ui_font.o: ../Middleware/LVGL/lvgl.h

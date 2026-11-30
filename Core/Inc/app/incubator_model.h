@@ -6,9 +6,9 @@
  *  @brief 与硬件无关的孵育状态机和倒计时策略。
  */
 
-/* 参数范围按通信协议：温度 0.0~100.0℃，时间 0~600.0 分钟，延迟 0~600 秒。 */
-#define APP_TEMP_MIN_CENTI 0
-#define APP_TEMP_MAX_CENTI 10000
+/* 温度设置范围：4.0~80.0℃（PS 培养板安全范围）。时间 0.1~600.0 分钟，延迟 0~600 秒。 */
+#define APP_TEMP_MIN_CENTI 400
+#define APP_TEMP_MAX_CENTI 8000
 
 #define APP_TIME_MIN_S     6u      /* 最小孵育时间为0.1分钟，即6秒。 */
 #define APP_TIME_MAX_S     36000u /* 协议单位0.1分钟；6000 × 6秒。 */

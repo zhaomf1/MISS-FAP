@@ -1,14 +1,8 @@
-#ifndef LV_FONT_UI_H
-#define LV_FONT_UI_H
+#ifndef LV_FONT_UI_H_
+#define LV_FONT_UI_H_
 #include "lvgl.h"
-#ifdef __cplusplus
-extern "C" {
-#endif
 LV_FONT_DECLARE(lv_font_ui_12);
 LV_FONT_DECLARE(lv_font_ui_14);
 LV_FONT_DECLARE(lv_font_ui_28);
 LV_FONT_DECLARE(lv_font_ui_32);
-#ifdef __cplusplus
-}
-#endif
-#endif
+#endif /* LV_FONT_UI_H_ */

@@ -257,15 +257,14 @@ static void command(const app_command_t *c, uint32_t now)
             stop_and_restore(now);
         break;
     case APP_START:
-        /* 开始只启动计时；舱门动作状态不参与温控或计时启动判定。 */
+        /* 开始只启动计时；是否到温、舱门动作都不参与启动判定。
+         * 升温/降温过程中允许开始，避免放入孔板后还要等重新到温。 */
         if(s_app.target_pending || incubator_model_active(&s_app.run))
             s_app.message = APP_MSG_BUSY;
         else if(!s_app.temp.online || !s_app.temp.valid || s_app.temp.alarm)
             s_app.message = APP_MSG_TEMP_OFFLINE;
         else if(!s_app.temp.target_valid || s_app.run.phase == INC_ERROR)
             s_app.message = APP_MSG_SET_TEMP;
-        else if(!s_app.at_temperature)
-            s_app.message = APP_MSG_BUSY;
         else incubator_model_start(&s_app.run, now);
         break;
     case APP_MUTE:
