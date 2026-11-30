@@ -19,7 +19,8 @@ typedef struct {
     temp_snapshot_t temp;
     motor_state_t door;
     uint8_t target_pending, at_temperature, alarm, buzzer_hardware;
-    uint8_t write_fault; /* 写入故障；失败后会周期重试，成功或重试用尽即清除。 */
+    uint8_t write_fault; /* 写入故障；失败后周期重试，成功或重试用尽即清除；
+                            自动降温重试用尽仍失败时才由 cooling_result 置 INC_ERROR。 */
     /* 报警来源: 只保留温控相关; 舱门开关盖不产生告警。 */
     uint8_t temp_alarm;
     app_message_t message;

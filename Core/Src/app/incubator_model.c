@@ -110,7 +110,7 @@ void incubator_model_stop(incubator_model_t *m)
     m->pause_start_ms = 0;
 }
 
-/* 处理自动降温设定写入结果，失败时进入错误阶段。 */
+/* 处理自动降温设定值的最终写入结果，最终失败时进入错误阶段。 */
 void incubator_model_cooling_result(incubator_model_t *m, int success)
 {
     if(m->phase != INC_COOL_REQUEST) return;

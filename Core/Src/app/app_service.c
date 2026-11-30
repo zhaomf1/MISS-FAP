@@ -21,9 +21,12 @@ static uint32_t s_next_id, s_pending_id, s_write_started_ms;
 static int32_t s_requested_target;
 static uint8_t s_auto_write;
 
-/* 设定值写入失败后的自动重试: 每 WRITE_RETRY_PERIOD_MS 重发一次,
- * 最多 WRITE_RETRY_MAX 次; 用尽后解除 write_fault, 避免一次失败让报警永久锁存。 */
-#define WRITE_RETRY_PERIOD_MS   10000u
+/* 两次完整设温事务之间的间隔。单次事务内部的 Modbus 帧重试
+ * (200ms 超时, 最多 3 次) 由 modbus_rtu.c 负责; 这里的 1s 只控制
+ * 事务整体失败后再次发起 SV 写入 + 开闭环的节奏。
+ * 自动降温(4℃)首次写入失败时保持 INC_COOL_REQUEST 并等待重试,
+ * 重试成功进入 INC_COOLING; 只有最后一次重试仍失败才进入 INC_ERROR。 */
+#define WRITE_RETRY_PERIOD_MS   1000u
 #define WRITE_RETRY_MAX         5u
 
 static uint8_t  s_write_retries;
@@ -187,12 +190,18 @@ void app_service_snapshot(app_snapshot_t *out)
     xSemaphoreGive(s_lock);
 }
 
-/* 发起一次异步温度设定，并记录请求编号以匹配完成结果。 */
-static int request_target(int32_t target, int automatic, uint32_t now)
+/* 发起一次异步温度设定，并记录请求编号以匹配完成结果。
+ * retry=0 表示一次新的设定, 重置自动重试计数; retry=1 表示失败后的自动重发,
+ * 保留当前重试计数以便用尽后判定最终失败。 */
+static int request_target(int32_t target, int automatic, int retry, uint32_t now)
 {
     if(s_app.target_pending) return 0;
     if(++s_next_id == 0) ++s_next_id;
     if(!temp_service_set_target(target, s_next_id)) return 0;
+    if(!retry) {
+        s_write_retries = 0;
+        s_write_retry_ms = 0;
+    }
     s_pending_id = s_next_id;
     s_requested_target = target;
     s_auto_write = automatic ? 1 : 0;
@@ -208,7 +217,7 @@ static void stop_and_restore(uint32_t now)
     incubator_model_stop(&s_app.run);
     if(!s_app.target_pending && s_app.temp.online && s_app.temp.valid &&
        s_app.temp.applied_centi != s_app.run.target_centi)
-        request_target(s_app.run.target_centi, 0, now);
+        request_target(s_app.run.target_centi, 0, 0, now);
 }
 
 /* 执行一条命令，同时检查温度与运行状态互锁条件。 */
@@ -222,7 +231,7 @@ static void command(const app_command_t *c, uint32_t now)
             s_app.message = APP_MSG_SETTING_LOCKED;
         else if(c->value < APP_TEMP_MIN_CENTI || c->value > APP_TEMP_MAX_CENTI)
             s_app.message = APP_MSG_SET_TEMP;
-        else if(!request_target(c->value, 0, now)) s_app.message = APP_MSG_BUSY;
+        else if(!request_target(c->value, 0, 0, now)) s_app.message = APP_MSG_BUSY;
         break;
     case APP_SET_TIME:
         if(incubator_model_active(&s_app.run)) s_app.message = APP_MSG_SETTING_LOCKED;
@@ -294,22 +303,37 @@ void app_service_task(void *argument)
         if(s_app.target_pending && s_app.temp.completed_id == s_pending_id) {
             s_app.target_pending = 0;
             s_app.write_fault = !s_app.temp.write_ok;
-            /* 失败则安排自动重试, 成功则清零重试计数 */
             if(s_app.write_fault) {
-                s_write_retries = 0;
-                s_write_retry_ms = now + WRITE_RETRY_PERIOD_MS;
+                /* 自动降温首次失败不进入 INC_ERROR: 保持 INC_COOL_REQUEST 等待自动重发。
+                 * 只有最后一次重试仍失败, 才把 4℃ 写入判为最终失败。 */
+                if(s_write_retries >= WRITE_RETRY_MAX) {
+                    if(s_auto_write)
+                        incubator_model_cooling_result(&s_app.run, 0);
+                    s_app.write_fault = 0;
+                    printf("[app] write_fault retries exhausted (%u), cleared\r\n",
+                           (unsigned)WRITE_RETRY_MAX);
+                } else {
+                    s_write_retry_ms = now + WRITE_RETRY_PERIOD_MS;
+                }
             } else {
                 s_write_retries = 0;
+                s_write_retry_ms = 0;
+                /* 自动重试成功后立即清除上一次写入失败留下的界面提示。 */
+                if(s_app.message == APP_MSG_WRITE_FAILED)
+                    s_app.message = APP_MSG_NONE;
             }
             printf("[app] setpoint completion id=%lu result=%s target=%ld.%02ldC\r\n",
                    (unsigned long)s_pending_id, s_app.temp.write_ok ? "CONFIRMED" : "FAILED",
                    (long)(s_requested_target / 100),
                    (long)((s_requested_target < 0 ? -s_requested_target : s_requested_target) % 100));
             if(s_auto_write) {
-                incubator_model_cooling_result(&s_app.run, s_app.temp.write_ok);
-                /* 降温设定写入期间按下停止时，温控器可能已经保持 4℃，需要恢复孵育设定值。 */
-                if(s_app.temp.write_ok && s_app.run.phase == INC_IDLE)
-                    request_target(s_app.run.target_centi, 0, now);
+                /* 成功才推进到 INC_COOLING; 失败留在 COOL_REQUEST 等重试。 */
+                if(s_app.temp.write_ok) {
+                    incubator_model_cooling_result(&s_app.run, 1);
+                    /* 降温设定写入期间按下停止时，温控器可能已经保持 4℃，需要恢复孵育设定值。 */
+                    if(s_app.run.phase == INC_IDLE)
+                        request_target(s_app.run.target_centi, 0, 0, now);
+                }
             } else if(s_app.temp.write_ok) {
                 s_app.run.target_centi = s_requested_target;
                 s_app.run.phase = INC_IDLE;
@@ -326,18 +350,26 @@ void app_service_task(void *argument)
             }
         }
         /* 写入失败自动重试: 通信正常、温控器无报警且没有挂起事务时, 每 10s 重发一次。
-         * 重试用尽仍失败 -> 解除 write_fault, 只保留本次提示, 不再让报警永久挂住。 */
+         * 重试用尽仍失败 -> 自动降温进入 INC_ERROR; 普通设温只解除 write_fault,
+         * 保留本次提示, 不再让报警永久挂住。 */
         if(!s_app.temp.online) {
-            /* 离线本身已由 temp_alarm 报警, 不再保留写入故障, 恢复后重新按需写入 */
-            s_app.write_fault = 0;
-            s_write_retries = 0;
+            /* 离线本身已由 temp_alarm 报警。自动降温的写入重试在离线期间保留,
+             * 通信恢复后继续重试, 避免阶段永久停在 INC_COOL_REQUEST。其它写入
+             * 故障按原逻辑清除, 恢复后由用户重新设定。 */
+            if(!(s_app.write_fault && s_auto_write &&
+                 s_app.run.phase == INC_COOL_REQUEST)) {
+                s_app.write_fault = 0;
+                s_write_retries = 0;
+            }
         } else if(s_app.write_fault && !s_app.target_pending && !s_app.temp.alarm &&
                   (int32_t)(now - s_write_retry_ms) >= 0) {
             if(s_write_retries >= WRITE_RETRY_MAX) {
+                if(s_auto_write)
+                    incubator_model_cooling_result(&s_app.run, 0);
                 s_app.write_fault = 0;
                 printf("[app] write_fault retries exhausted (%u), cleared\r\n",
                        (unsigned)WRITE_RETRY_MAX);
-            } else if(request_target(s_requested_target, s_auto_write, now)) {
+            } else if(request_target(s_requested_target, s_auto_write, 1, now)) {
                 s_write_retries++;
                 printf("[app] write_fault retry %u/%u target=%ld\r\n",
                        (unsigned)s_write_retries, (unsigned)WRITE_RETRY_MAX,
@@ -373,7 +405,7 @@ void app_service_task(void *argument)
             fan_trace(now, fan_active);
         }
         if(s_app.run.cooling_request) {
-            if(request_target(400, 1, now)) s_app.run.cooling_request = 0;
+            if(request_target(400, 1, 0, now)) s_app.run.cooling_request = 0;
         }
         diff = s_app.temp.pv_centi - s_app.temp.applied_centi;
         if(diff < 0) diff = -diff;

@@ -3,7 +3,7 @@
 <title>Static Call Graph - [miss-fap\miss-fap.axf]</title></head>
 <body><HR>
 <H1>Static Call Graph for image miss-fap\miss-fap.axf</H1><HR>
-<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060061: Last Updated: Fri Nov 13 10:41:10 2026
+<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060061: Last Updated: Mon Nov 30 15:48:24 2026
 <BR><P>
 <H3>Maximum Stack Usage =       1904 bytes + Unknown(Cycles, Untraceable Function Pointers)</H3><H3>
 Call chain for Maximum Stack Depth:</H3>
@@ -1853,7 +1853,7 @@ Global Symbols
 <LI><a href="#[443]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_temperature_key
 </UL>
 
-<P><STRONG><a name="[61]"></a>app_service_task</STRONG> (Thumb, 732 bytes, Stack size 32 bytes, app_service.o(i.app_service_task))
+<P><STRONG><a name="[61]"></a>app_service_task</STRONG> (Thumb, 812 bytes, Stack size 32 bytes, app_service.o(i.app_service_task))
 <BR><BR>[Stack]<UL><LI>Max Depth = 248<LI>Call Chain = app_service_task &rArr; command &rArr; request_target &rArr; temp_service_set_target &rArr; xQueueGenericSend &rArr; xTaskResumeAll &rArr; xTaskIncrementTick
 </UL>
 <BR>[Calls]<UL><LI><a href="#[1be]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xQueueReceive
@@ -3390,12 +3390,12 @@ Global Symbols
 <P><STRONG><a name="[516]"></a>lv_display_create</STRONG> (Thumb, 444 bytes, Stack size 40 bytes, lv_display.o(i.lv_display_create))
 <BR><BR>[Stack]<UL><LI>Max Depth = 648<LI>Call Chain = lv_display_create &rArr; lv_obj_create &rArr; lv_obj_class_init_obj &rArr; lv_theme_apply &rArr; lv_obj_remove_style_all &rArr; remove_style_core &rArr; lv_obj_refresh_style &rArr; refresh_children_style &rArr;  refresh_children_style (Cycle)
 </UL>
-<BR>[Calls]<UL><LI><a href="#[31d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_bg_opa
+<BR>[Calls]<UL><LI><a href="#[21f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_memset
+<LI><a href="#[471]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_ll_init
+<LI><a href="#[31d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_bg_opa
 <LI><a href="#[51c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_remove_style_all
 <LI><a href="#[1ef]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_invalidate
 <LI><a href="#[51b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_create
-<LI><a href="#[21f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_memset
-<LI><a href="#[471]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_ll_init
 <LI><a href="#[231]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_ll_remove
 <LI><a href="#[222]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_ll_ins_head
 <LI><a href="#[228]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_free
@@ -3558,8 +3558,8 @@ Global Symbols
 <P><STRONG><a name="[8a]"></a>lv_display_refr_timer</STRONG> (Thumb, 282 bytes, Stack size 24 bytes, lv_refr.o(i.lv_display_refr_timer))
 <BR><BR>[Stack]<UL><LI>Max Depth = 1256<LI>Call Chain = lv_display_refr_timer &rArr; refr_invalid_areas &rArr; refr_area &rArr; refr_configured_layer &rArr; refr_obj_and_children &rArr; lv_obj_refr &rArr; lv_obj_redraw &rArr;  lv_obj_refr (Cycle)
 </UL>
-<BR>[Calls]<UL><LI><a href="#[1fa]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_update_layout
-<LI><a href="#[21f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_memset
+<BR>[Calls]<UL><LI><a href="#[21f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_memset
+<LI><a href="#[1fa]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_update_layout
 <LI><a href="#[235]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_display_get_default
 <LI><a href="#[52c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_ll_ins_tail
 <LI><a href="#[358]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_display_send_event
@@ -5754,8 +5754,8 @@ Global Symbols
 </UL>
 <BR>[Calls]<UL><LI><a href="#[5d9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_free_core
 </UL>
-<BR>[Called By]<UL><LI><a href="#[516]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_display_create
-<LI><a href="#[639]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_ll_clear_custom
+<BR>[Called By]<UL><LI><a href="#[639]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_ll_clear_custom
+<LI><a href="#[516]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_display_create
 <LI><a href="#[1f1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_realloc
 <LI><a href="#[4e2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_class_create_obj
 <LI><a href="#[5e3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_remove_obj
@@ -6013,8 +6013,8 @@ Global Symbols
 <P><STRONG><a name="[2a7]"></a>lv_group_set_editing</STRONG> (Thumb, 66 bytes, Stack size 16 bytes, lv_group.o(i.lv_group_set_editing))
 <BR><BR>[Stack]<UL><LI>Max Depth = 464<LI>Call Chain = lv_group_set_editing &rArr; lv_obj_invalidate &rArr; obj_invalidate_area_internal &rArr; invalidate_area_core &rArr; lv_inv_area &rArr; lv_display_send_event &rArr; lv_event_push_and_send &rArr; lv_event_send &rArr; cleanup_event_list &rArr; cleanup_event_list_core &rArr; lv_array_resize &rArr; lv_realloc &rArr; lv_free &rArr; lv_free_core &rArr; lv_mutex_unlock &rArr; prvCheckMutexInit &rArr; xQueueCreateMutex &rArr; prvInitialiseMutex &rArr; xQueueGenericSend &rArr; xTaskResumeAll &rArr; xTaskIncrementTick
 </UL>
-<BR>[Calls]<UL><LI><a href="#[1ef]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_invalidate
-<LI><a href="#[400]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;get_indev
+<BR>[Calls]<UL><LI><a href="#[400]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;get_indev
+<LI><a href="#[1ef]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_invalidate
 <LI><a href="#[2a4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_send_event
 <LI><a href="#[5e8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_get_focused
 </UL>
@@ -6769,8 +6769,8 @@ Global Symbols
 </UL>
 
 <P><STRONG><a name="[9f]"></a>lv_ll_get_head</STRONG> (Thumb, 8 bytes, Stack size 0 bytes, lv_ll.o(i.lv_ll_get_head))
-<BR><BR>[Called By]<UL><LI><a href="#[7ab]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_timer_handler
-<LI><a href="#[639]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_ll_clear_custom
+<BR><BR>[Called By]<UL><LI><a href="#[639]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_ll_clear_custom
+<LI><a href="#[7ab]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_timer_handler
 <LI><a href="#[231]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_ll_remove
 <LI><a href="#[3ca]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_ll_get_len
 <LI><a href="#[41c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_indev_get_next
@@ -6818,8 +6818,8 @@ Global Symbols
 </UL>
 
 <P><STRONG><a name="[9e]"></a>lv_ll_get_next</STRONG> (Thumb, 18 bytes, Stack size 0 bytes, lv_ll.o(i.lv_ll_get_next))
-<BR><BR>[Called By]<UL><LI><a href="#[7ab]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_timer_handler
-<LI><a href="#[639]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_ll_clear_custom
+<BR><BR>[Called By]<UL><LI><a href="#[639]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_ll_clear_custom
+<LI><a href="#[7ab]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_timer_handler
 <LI><a href="#[231]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_ll_remove
 <LI><a href="#[3ca]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_ll_get_len
 <LI><a href="#[41c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_indev_get_next
@@ -6884,9 +6884,7 @@ Global Symbols
 <BR>[Address Reference Count : 1]<UL><LI> lv_group.o(i.lv_group_focus_prev)
 </UL>
 <P><STRONG><a name="[471]"></a>lv_ll_init</STRONG> (Thumb, 24 bytes, Stack size 0 bytes, lv_ll.o(i.lv_ll_init))
-<BR><BR>[Called By]<UL><LI><a href="#[5fa]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_init
-<LI><a href="#[516]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_display_create
-<LI><a href="#[600]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_timer_core_init
+<BR><BR>[Called By]<UL><LI><a href="#[600]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_timer_core_init
 <LI><a href="#[5fd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_subject_global_init
 <LI><a href="#[602]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_style_init
 <LI><a href="#[5fc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_mem_init
@@ -6895,6 +6893,8 @@ Global Symbols
 <LI><a href="#[5dd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_fs_init
 <LI><a href="#[5a7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_draw_sw_init
 <LI><a href="#[4a5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_anim_core_init
+<LI><a href="#[5fa]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_init
+<LI><a href="#[516]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_display_create
 <LI><a href="#[e3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;init_size_cb
 <LI><a href="#[d9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;init_cnt_cb
 <LI><a href="#[f4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_chart_constructor
@@ -6972,8 +6972,8 @@ Global Symbols
 <LI><a href="#[63a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;node_set_prev
 <LI><a href="#[63b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;node_set_next
 </UL>
-<BR>[Called By]<UL><LI><a href="#[516]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_display_create
-<LI><a href="#[639]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_ll_clear_custom
+<BR>[Called By]<UL><LI><a href="#[639]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_ll_clear_custom
+<LI><a href="#[516]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_display_create
 <LI><a href="#[5e3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_remove_obj
 <LI><a href="#[b0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;trans_anim_completed_cb
 <LI><a href="#[662]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;remove_trans_styles
@@ -8042,9 +8042,9 @@ Global Symbols
 </UL>
 
 <P><STRONG><a name="[2be]"></a>lv_obj_get_parent</STRONG> (Thumb, 8 bytes, Stack size 0 bytes, lv_obj_tree.o(i.lv_obj_get_parent))
-<BR><BR>[Called By]<UL><LI><a href="#[1e0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_remove_flag
+<BR><BR>[Called By]<UL><LI><a href="#[3ff]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;focus_next_core
+<LI><a href="#[1e0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_remove_flag
 <LI><a href="#[1e1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_add_flag
-<LI><a href="#[3ff]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;focus_next_core
 <LI><a href="#[664]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_refresh_style
 <LI><a href="#[4a2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_refresh_self_size
 <LI><a href="#[4e3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_class_init_obj
@@ -9080,11 +9080,11 @@ Global Symbols
 <LI><a href="#[6d8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;obj_invalidate_area_internal
 </UL>
 <BR>[Called By]<UL><LI><a href="#[7b5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ui_fault_screen
+<LI><a href="#[3ff]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;focus_next_core
 <LI><a href="#[67b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_clean
 <LI><a href="#[516]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_display_create
 <LI><a href="#[63]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lvgl_port_task
 <LI><a href="#[47e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;key_icon_color
-<LI><a href="#[3ff]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;focus_next_core
 <LI><a href="#[664]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_refresh_style
 <LI><a href="#[4e3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_class_init_obj
 <LI><a href="#[2a7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_set_editing
@@ -9839,8 +9839,8 @@ Global Symbols
 <LI><a href="#[5d4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_event_push
 <LI><a href="#[6f1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_event_pop
 </UL>
-<BR>[Called By]<UL><LI><a href="#[67b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_clean
-<LI><a href="#[3ff]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;focus_next_core
+<BR>[Called By]<UL><LI><a href="#[3ff]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;focus_next_core
+<LI><a href="#[67b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_clean
 <LI><a href="#[664]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_refresh_style
 <LI><a href="#[4e3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_class_init_obj
 <LI><a href="#[2a7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_group_set_editing
@@ -12422,8 +12422,8 @@ Global Symbols
 <LI><a href="#[239]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_tick_get
 <LI><a href="#[7a7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_timer_handler_resume
 </UL>
-<BR>[Called By]<UL><LI><a href="#[516]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_display_create
-<LI><a href="#[4a5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_anim_core_init
+<BR>[Called By]<UL><LI><a href="#[4a5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_anim_core_init
+<LI><a href="#[516]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_display_create
 </UL>
 
 <P><STRONG><a name="[4ce]"></a>lv_timer_delete</STRONG> (Thumb, 36 bytes, Stack size 8 bytes, lv_timer.o(i.lv_timer_delete))
@@ -14415,7 +14415,7 @@ Local Symbols
 <BR><BR>[Called By]<UL><LI><a href="#[60]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;temp_service_task
 </UL>
 
-<P><STRONG><a name="[24b]"></a>command</STRONG> (Thumb, 392 bytes, Stack size 56 bytes, app_service.o(i.command))
+<P><STRONG><a name="[24b]"></a>command</STRONG> (Thumb, 396 bytes, Stack size 56 bytes, app_service.o(i.command))
 <BR><BR>[Stack]<UL><LI>Max Depth = 216<LI>Call Chain = command &rArr; request_target &rArr; temp_service_set_target &rArr; xQueueGenericSend &rArr; xTaskResumeAll &rArr; xTaskIncrementTick
 </UL>
 <BR>[Calls]<UL><LI><a href="#[312]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;motor_open
@@ -14466,7 +14466,7 @@ Local Symbols
 <LI><a href="#[24b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;command
 </UL>
 
-<P><STRONG><a name="[24a]"></a>request_target</STRONG> (Thumb, 82 bytes, Stack size 32 bytes, app_service.o(i.request_target))
+<P><STRONG><a name="[24a]"></a>request_target</STRONG> (Thumb, 92 bytes, Stack size 32 bytes, app_service.o(i.request_target))
 <BR><BR>[Stack]<UL><LI>Max Depth = 160<LI>Call Chain = request_target &rArr; temp_service_set_target &rArr; xQueueGenericSend &rArr; xTaskResumeAll &rArr; xTaskIncrementTick
 </UL>
 <BR>[Calls]<UL><LI><a href="#[81e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;temp_service_set_target
@@ -14856,8 +14856,8 @@ Local Symbols
 <P><STRONG><a name="[3ff]"></a>focus_next_core</STRONG> (Thumb, 240 bytes, Stack size 40 bytes, lv_group.o(i.focus_next_core))
 <BR><BR>[Stack]<UL><LI>Max Depth = 488<LI>Call Chain = focus_next_core &rArr; lv_obj_invalidate &rArr; obj_invalidate_area_internal &rArr; invalidate_area_core &rArr; lv_inv_area &rArr; lv_display_send_event &rArr; lv_event_push_and_send &rArr; lv_event_send &rArr; cleanup_event_list &rArr; cleanup_event_list_core &rArr; lv_array_resize &rArr; lv_realloc &rArr; lv_free &rArr; lv_free_core &rArr; lv_mutex_unlock &rArr; prvCheckMutexInit &rArr; xQueueCreateMutex &rArr; prvInitialiseMutex &rArr; xQueueGenericSend &rArr; xTaskResumeAll &rArr; xTaskIncrementTick
 </UL>
-<BR>[Calls]<UL><LI><a href="#[1ef]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_invalidate
-<LI><a href="#[400]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;get_indev
+<BR>[Calls]<UL><LI><a href="#[400]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;get_indev
+<LI><a href="#[1ef]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_invalidate
 <LI><a href="#[2a4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_send_event
 <LI><a href="#[2c3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_is_hidden
 <LI><a href="#[2f3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_get_state
@@ -20425,10 +20425,10 @@ Local Symbols
 <P><STRONG><a name="[f3]"></a>lv_calendar_constructor</STRONG> (Thumb, 228 bytes, Stack size 24 bytes, lv_calendar.o(i.lv_calendar_constructor))
 <BR><BR>[Stack]<UL><LI>Max Depth = 680<LI>Call Chain = lv_calendar_constructor &rArr; lv_calendar_set_month_shown &rArr; highlight_update &rArr; lv_buttonmatrix_set_button_ctrl &rArr; lv_buttonmatrix_clear_button_ctrl_all &rArr; lv_buttonmatrix_clear_button_ctrl &rArr; invalidate_button_area &rArr; lv_obj_invalidate_area &rArr; lv_obj_invalidate &rArr; obj_invalidate_area_internal &rArr; invalidate_area_core &rArr; lv_inv_area &rArr; lv_display_send_event &rArr; lv_event_push_and_send &rArr; lv_event_send &rArr; cleanup_event_list &rArr; cleanup_event_list_core &rArr; lv_array_resize &rArr; lv_realloc &rArr; lv_free &rArr; lv_free_core &rArr; lv_mutex_unlock &rArr; prvCheckMutexInit &rArr; xQueueCreateMutex &rArr; prvInitialiseMutex &rArr; xQueueGenericSend &rArr; xTaskResumeAll &rArr; xTaskIncrementTick
 </UL>
-<BR>[Calls]<UL><LI><a href="#[283]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_width
+<BR>[Calls]<UL><LI><a href="#[21f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_memset
+<LI><a href="#[283]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_width
 <LI><a href="#[4fa]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_style_text_align
 <LI><a href="#[31f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_add_event_cb
-<LI><a href="#[21f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_memset
 <LI><a href="#[4f7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_send_draw_task_events
 <LI><a href="#[4f6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_event_bubble
 <LI><a href="#[4f9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_flex_grow
@@ -21740,11 +21740,11 @@ Local Symbols
 <P><STRONG><a name="[10b]"></a>lv_menu_constructor</STRONG> (Thumb, 292 bytes, Stack size 24 bytes, lv_menu.o(i.lv_menu_constructor))
 <BR><BR>[Stack]<UL><LI>Max Depth = 864<LI>Call Chain = lv_menu_constructor &rArr; lv_image_set_src &rArr; update_align &rArr; scale_update &rArr; lv_obj_update_layout &rArr; layout_update_core &rArr;  layout_update_core (Cycle)
 </UL>
-<BR>[Calls]<UL><LI><a href="#[403]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_size
+<BR>[Calls]<UL><LI><a href="#[471]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_ll_init
+<LI><a href="#[403]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_size
 <LI><a href="#[51b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_create
 <LI><a href="#[31f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_add_event_cb
 <LI><a href="#[5cf]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_label_create
-<LI><a href="#[471]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_ll_init
 <LI><a href="#[4e3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_class_init_obj
 <LI><a href="#[4e2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_class_create_obj
 <LI><a href="#[647]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_set_layout

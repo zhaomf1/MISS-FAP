@@ -46,7 +46,7 @@ void incubator_model_mute(incubator_model_t *m);
 void incubator_model_set_paused(incubator_model_t *m, int paused, uint32_t now_ms);
 /** @brief 取消运行并返回空闲/设置阶段。 */
 void incubator_model_stop(incubator_model_t *m);
-/** @brief 上报自动降温设定值写入结果。 */
+/** @brief 上报自动降温设定值的最终写入结果(成功或重试用尽)。 */
 void incubator_model_cooling_result(incubator_model_t *m, int success);
 /** @brief 温度达到降温目标后更新保存状态。 */
 void incubator_model_at_storage(incubator_model_t *m, int at_temperature);
