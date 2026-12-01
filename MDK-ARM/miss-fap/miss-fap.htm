@@ -3,7 +3,7 @@
 <title>Static Call Graph - [miss-fap\miss-fap.axf]</title></head>
 <body><HR>
 <H1>Static Call Graph for image miss-fap\miss-fap.axf</H1><HR>
-<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060061: Last Updated: Mon Nov 30 16:36:53 2026
+<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060061: Last Updated: Tue Dec 01 15:47:31 2026
 <BR><P>
 <H3>Maximum Stack Usage =       1904 bytes + Unknown(Cycles, Untraceable Function Pointers)</H3><H3>
 Call chain for Maximum Stack Depth:</H3>
@@ -7419,6 +7419,7 @@ Global Symbols
 <LI><a href="#[1df]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;action_icon_visibility
 <LI><a href="#[7b4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ui_layout_init
 <LI><a href="#[81e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;render_time_widget
+<LI><a href="#[81a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;render_temperature_setpoint
 <LI><a href="#[811]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;render_delay_widget
 <LI><a href="#[80e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;refresh_edit_cursor
 <LI><a href="#[459]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;icon_state
@@ -9649,6 +9650,7 @@ Global Symbols
 <LI><a href="#[1df]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;action_icon_visibility
 <LI><a href="#[7b4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ui_layout_init
 <LI><a href="#[81e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;render_time_widget
+<LI><a href="#[81a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;render_temperature_setpoint
 <LI><a href="#[811]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;render_delay_widget
 <LI><a href="#[80e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;refresh_edit_cursor
 <LI><a href="#[31d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rect
@@ -13042,7 +13044,7 @@ Global Symbols
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> freertos.o(i.MX_FREERTOS_Init)
 </UL>
-<P><STRONG><a name="[7b4]"></a>ui_layout_init</STRONG> (Thumb, 312 bytes, Stack size 40 bytes, ui_layout.o(i.ui_layout_init))
+<P><STRONG><a name="[7b4]"></a>ui_layout_init</STRONG> (Thumb, 350 bytes, Stack size 40 bytes, ui_layout.o(i.ui_layout_init))
 <BR><BR>[Stack]<UL><LI>Max Depth = 864<LI>Call Chain = ui_layout_init &rArr; ui_layout_process &rArr; render_delay_widget &rArr; bar &rArr; lv_obj_remove_flag &rArr; lv_obj_set_scrollable &rArr; lv_obj_get_scrollbar_area &rArr; lv_obj_get_scroll_left &rArr; lv_obj_get_self_width &rArr; lv_obj_send_event &rArr; event_send_core &rArr;  event_send_core (Cycle)
 </UL>
 <BR>[Calls]<UL><LI><a href="#[138]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_GetTick
@@ -14195,7 +14197,7 @@ Local Symbols
 <BR>[Called By]<UL><LI><a href="#[7b8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ui_layout_process
 </UL>
 
-<P><STRONG><a name="[811]"></a>render_delay_widget</STRONG> (Thumb, 792 bytes, Stack size 200 bytes, ui_layout.o(i.render_delay_widget))
+<P><STRONG><a name="[811]"></a>render_delay_widget</STRONG> (Thumb, 774 bytes, Stack size 200 bytes, ui_layout.o(i.render_delay_widget))
 <BR><BR>[Stack]<UL><LI>Max Depth = 792<LI>Call Chain = render_delay_widget &rArr; bar &rArr; lv_obj_remove_flag &rArr; lv_obj_set_scrollable &rArr; lv_obj_get_scrollbar_area &rArr; lv_obj_get_scroll_left &rArr; lv_obj_get_self_width &rArr; lv_obj_send_event &rArr; event_send_core &rArr;  event_send_core (Cycle)
 </UL>
 <BR>[Calls]<UL><LI><a href="#[138]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_GetTick
@@ -14271,17 +14273,19 @@ Local Symbols
 <BR>[Called By]<UL><LI><a href="#[7b8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ui_layout_process
 </UL>
 
-<P><STRONG><a name="[81a]"></a>render_temperature_setpoint</STRONG> (Thumb, 180 bytes, Stack size 120 bytes, ui_layout.o(i.render_temperature_setpoint))
-<BR><BR>[Stack]<UL><LI>Max Depth = 608<LI>Call Chain = render_temperature_setpoint &rArr; value &rArr; lv_label_set_text &rArr; set_text_internal &rArr; lv_label_mark_need_refr_text &rArr; lv_obj_invalidate &rArr; obj_invalidate_area_internal &rArr; invalidate_area_core &rArr; lv_inv_area &rArr; lv_display_send_event &rArr; lv_event_push_and_send &rArr; lv_event_send &rArr; cleanup_event_list &rArr; cleanup_event_list_core &rArr; lv_array_resize &rArr; lv_realloc &rArr; lv_free &rArr; lv_free_core &rArr; lv_mutex_unlock &rArr; prvCheckMutexInit &rArr; xQueueCreateMutex &rArr; prvInitialiseMutex &rArr; xQueueGenericSend &rArr; xTaskResumeAll &rArr; xTaskIncrementTick
+<P><STRONG><a name="[81a]"></a>render_temperature_setpoint</STRONG> (Thumb, 250 bytes, Stack size 120 bytes, ui_layout.o(i.render_temperature_setpoint))
+<BR><BR>[Stack]<UL><LI>Max Depth = 696<LI>Call Chain = render_temperature_setpoint &rArr; lv_obj_remove_flag &rArr; lv_obj_set_scrollable &rArr; lv_obj_get_scrollbar_area &rArr; lv_obj_get_scroll_left &rArr; lv_obj_get_self_width &rArr; lv_obj_send_event &rArr; event_send_core &rArr;  event_send_core (Cycle)
 </UL>
-<BR>[Calls]<UL><LI><a href="#[812]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;value
+<BR>[Calls]<UL><LI><a href="#[1e0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_remove_flag
+<LI><a href="#[1e1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;lv_obj_add_flag
+<LI><a href="#[812]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;value
 <LI><a href="#[81b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;temperature_to_tenth
 <LI><a href="#[80f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2snprintf
 </UL>
 <BR>[Called By]<UL><LI><a href="#[7b8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ui_layout_process
 </UL>
 
-<P><STRONG><a name="[81c]"></a>render_temperature_widget</STRONG> (Thumb, 536 bytes, Stack size 104 bytes, ui_layout.o(i.render_temperature_widget))
+<P><STRONG><a name="[81c]"></a>render_temperature_widget</STRONG> (Thumb, 546 bytes, Stack size 104 bytes, ui_layout.o(i.render_temperature_widget))
 <BR><BR>[Stack]<UL><LI>Max Depth = 696<LI>Call Chain = render_temperature_widget &rArr; bar &rArr; lv_obj_remove_flag &rArr; lv_obj_set_scrollable &rArr; lv_obj_get_scrollbar_area &rArr; lv_obj_get_scroll_left &rArr; lv_obj_get_self_width &rArr; lv_obj_send_event &rArr; event_send_core &rArr;  event_send_core (Cycle)
 </UL>
 <BR>[Calls]<UL><LI><a href="#[283]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;bar

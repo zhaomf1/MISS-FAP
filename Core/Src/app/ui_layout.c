@@ -552,6 +552,13 @@ void ui_layout_init(void)
     s_font14 = lv_font_ui_14; s_font14.fallback = &lv_font_montserrat_14;
     s_font28 = lv_font_ui_28; s_font28.fallback = &lv_font_montserrat_20;
     s_font32 = lv_font_ui_32; s_font32.fallback = &lv_font_montserrat_20;
+    /* 新字库的行高/基线比旧字库大（18/4,22/5,42/9,48/10），但本页所有
+     * 标签框高度仍按旧字库（14/3,17/4,34/8,38/9）设计。这里只覆盖运行时
+     * 字体副本的垂直度量，保留新字库的字形位图和字符覆盖，避免底部裁字。 */
+    s_font12.line_height = 14; s_font12.base_line = 3;
+    s_font14.line_height = 17; s_font14.base_line = 4;
+    s_font28.line_height = 34; s_font28.base_line = 8;
+    s_font32.line_height = 38; s_font32.base_line = 9;
     s_ok = 1;
     s_focus_index = FOCUS_TEMPERATURE;
     s_edit = 0; s_digit_index = 0;
@@ -909,6 +916,18 @@ static int32_t temperature_to_tenth(int32_t centi)
 static void render_temperature_setpoint(int32_t display_target)
 {
     char b[96];
+    inc_phase_t ph = s_view.run.phase;
+    /* 自动低温阶段(延迟低温保存)不显示 4.0℃ 目标;
+     * 实际温度仍由主温度数字显示, 到 4.0℃ 时也照常显示。 */
+    if(ph == INC_COOL_REQUEST || ph == INC_COOLING || ph == INC_STORAGE) {
+        value(s_target, "");
+        value(s_sv, "");
+        lv_obj_add_flag(s_target, LV_OBJ_FLAG_HIDDEN);
+        lv_obj_add_flag(s_sv, LV_OBJ_FLAG_HIDDEN);
+        return;
+    }
+    lv_obj_remove_flag(s_target, LV_OBJ_FLAG_HIDDEN);
+    lv_obj_remove_flag(s_sv, LV_OBJ_FLAG_HIDDEN);
     if(!s_view.temp.target_valid) {
         if(s_view.temp.valid) {
             int32_t tenth = temperature_to_tenth(s_view.temp.pv_centi);
@@ -1004,7 +1023,9 @@ static void render_temperature_widget(void)
         if(done > span) done = span;
         width = (uint32_t)((int64_t)done * BAR_W / span);
     }
-    show_bar = s_view.temp.target_valid || incubator_model_active(&s_view.run);
+    /* 低温保存开始后隐藏温度区进度条, 避免指向已隐藏的 4.0℃ 目标。 */
+    show_bar = (ph == INC_COOL_REQUEST || ph == INC_COOLING || ph == INC_STORAGE) ? 0 :
+               (s_view.temp.target_valid || incubator_model_active(&s_view.run));
     bar(s_temp_bar_track, s_temp_bar_fill, show_bar, width,
         (ph == INC_COOL_REQUEST || ph == INC_COOLING) ? BLUE : GREEN);
 }
@@ -1165,31 +1186,32 @@ static void render_delay_widget(void)
     char b[96], number[24];
     uint32_t width = 0;
     int show_bar;
+    int low_temp;
     int hide_delay_hint = !s_edit && s_view.run.delay_s == 0u;
     inc_phase_t ph = s_view.run.phase;
-    /* 保存阶段显示"已保存时长": 用阶段进入时刻本地计时, 不改状态机与协议。 */
+    /* 自动低温阶段显示"低温保存时间": 从进入 COOL_REQUEST 开始计时,
+     * 覆盖 COOLING/STORAGE; 只改 UI 计时, 不改状态机与协议。 */
     static inc_phase_t s_prev_phase = INC_IDLE;
-    static uint32_t s_storage_start_ms;
-    static int32_t s_delay_value_w = 52;   /* 数字区宽度: 保存阶段需要更宽 */
-    if(ph == INC_STORAGE && s_prev_phase != INC_STORAGE) s_storage_start_ms = HAL_GetTick();
+    static uint32_t s_low_temp_start_ms;
+    static int32_t s_delay_value_w = 52;   /* 数字区宽度: 低温阶段需要更宽 */
+    low_temp = (ph == INC_COOL_REQUEST || ph == INC_COOLING || ph == INC_STORAGE);
+    if(low_temp && s_prev_phase != INC_COOL_REQUEST &&
+       s_prev_phase != INC_COOLING && s_prev_phase != INC_STORAGE)
+        s_low_temp_start_ms = HAL_GetTick();
     s_prev_phase = ph;
     /* 延迟阶段显示剩余秒数；延迟设为0表示孵育结束后立即降温。 */
     if(s_edit && s_focus_index == FOCUS_DELAY) {
         /* 编辑到 0 时直接显示 N(表示禁用该功能), 不显示 000 */
         if(s_draft == 0) strcpy(number, "N");
         else snprintf(number, sizeof(number), "%03lu", (unsigned long)s_draft);
-    } else if(ph == INC_STORAGE) {
-        /* 保存中: 显示已保存时长 HH:MM:SS。
-         * 用固定 6 位数字(时:分:秒), 最长可显示到 99 小时(远超 600 分钟需求),
-         * 宽度固定不会因位数变化跳动。 */
-        uint32_t elapsed_s = (HAL_GetTick() - s_storage_start_ms) / 1000u;
+    } else if(low_temp) {
+        /* 低温阶段只显示时间, 不显示温度/目标 4.0:
+         * 从进入自动低温阶段开始累计, 到 4℃ 后继续沿用同一计时。 */
+        uint32_t elapsed_s = (HAL_GetTick() - s_low_temp_start_ms) / 1000u;
         snprintf(number, sizeof(number), "%02lu:%02lu:%02lu",
                  (unsigned long)(elapsed_s / 3600u),
                  (unsigned long)((elapsed_s / 60u) % 60u),
                  (unsigned long)(elapsed_s % 60u));
-    } else if(ph == INC_COOL_REQUEST || ph == INC_COOLING) {
-        /* 降温中: 延迟参数已用完, 不再显示无意义的秒数 */
-        number[0] = '\0';
     } else if(s_view.run.delay_s == 0u) {
         /* 延迟设为0表示禁用延迟保存功能，主数值用N表示。 */
         strcpy(number, "N");
@@ -1199,16 +1221,18 @@ static void render_delay_widget(void)
     } else {
         snprintf(number, sizeof(number), "%lu", (unsigned long)s_view.run.delay_s);
     }
-    /* 保存阶段的"时:分:秒"比秒数宽得多, 动态加宽数字区避免末位被裁掉 */
+    /* 低温阶段的"时:分:秒"比秒数宽得多, 动态加宽数字区避免末位被裁掉 */
     {
-        int32_t want_w = (ph == INC_STORAGE) ? 168 : 52;
+        int32_t want_w = low_temp ? 168 : 52;
         if(want_w != s_delay_value_w) {
             s_delay_value_w = want_w;
             lv_obj_set_width(s_delay, (int32_t)want_w);
         }
     }
-    /* 保存阶段标题改为"4℃ 保存"(延迟已结束), 其余阶段沿用原标题。 */
-    value(s_delay_title, ph == INC_STORAGE ? S_STORAGE_TITLE : S_DELAY_TITLE);
+    /* 低温阶段标题统一为"低温保存"; 延迟阶段才使用"延迟低温保存"。
+     * 低温区只显示时间(延迟倒计时/保存时长), 不显示温度, 也不显示目标 4.0。 */
+    value(s_delay_title, (ph == INC_COOL_REQUEST || ph == INC_COOLING || ph == INC_STORAGE)
+                         ? S_STORAGE_TITLE : S_DELAY_TITLE);
     value(s_delay, number);
     {
         lv_font_glyph_dsc_t glyph;
@@ -1223,8 +1247,8 @@ static void render_delay_widget(void)
         }
         lv_obj_set_pos(s_delay_unit, 8 + value_width + 2, DELAY_Y + 30);
         tint(s_delay_unit, YELLOW);
-        /* 空值(降温中) / N(禁用) / 保存阶段(时钟格式) 都不需要秒单位 */
-        if(number[0] == '\0' || number[0] == 'N' || ph == INC_STORAGE)
+        /* 空值 / N(禁用) / 低温阶段(时钟格式) 都不需要秒单位 */
+        if(number[0] == '\0' || number[0] == 'N' || low_temp)
             lv_obj_add_flag(s_delay_unit, LV_OBJ_FLAG_HIDDEN);
         else lv_obj_remove_flag(s_delay_unit, LV_OBJ_FLAG_HIDDEN);
     }
@@ -1275,10 +1299,8 @@ static void render_delay_widget(void)
         snprintf(b, sizeof(b), S_AFTER, (unsigned long)((s_view.run.delay_remaining_ms + 999u) / 1000u));
         value(s_delay_state, b);
         tint(s_delay_state, ORANGE);
-    } else if(ph == INC_COOL_REQUEST || ph == INC_COOLING) {
-        value(s_delay_state, S_COOLING);
-        tint(s_delay_state, BLUE);
-    } else if(ph == INC_STORAGE) {
+    } else if(low_temp) {
+        /* 低温保存阶段统一显示"保存中"; 不再显示"降温中"。 */
         value(s_delay_state, S_SAVING);
         tint(s_delay_state, GREEN);
     } else if(ph == INC_RUNNING) {
@@ -1299,7 +1321,7 @@ static void render_delay_widget(void)
     }
     else if(ph == INC_COOL_REQUEST || ph == INC_COOLING || ph == INC_STORAGE)
         width = BAR_W;
-    show_bar = s_delay_configured || incubator_model_active(&s_view.run);
+    show_bar = low_temp ? 0 : (s_delay_configured || incubator_model_active(&s_view.run));
     bar(s_delay_bar_track, s_delay_bar_fill, show_bar, width,
         (ph == INC_DELAY) ? ORANGE : BLUE);
 }
