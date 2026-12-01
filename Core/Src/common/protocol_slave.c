@@ -351,6 +351,11 @@ uint8_t protocol_slave_uart_active(void)
     return s_uart_active;
 }
 
+uint8_t protocol_slave_address(void)
+{
+    return s_slave_address;
+}
+
 /* 以 2ms 静默间隔划分 RTU 帧，并在任务上下文执行寄存器读写。 */
 void protocol_slave_task(void *argument)
 {

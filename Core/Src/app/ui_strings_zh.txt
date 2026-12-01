@@ -3,6 +3,7 @@
 # 生成头文件只包含ASCII转义，避免ARMCC 5直接解析中文源码。
 
 #define S_LID                    "盖:"                         /* 顶部舱门状态前缀 */
+#define S_DEVICE_ADDRESS         "设备地址"                   /* 右下角 Modbus 从站地址标题 */
 #define S_DOOR_CLOSED            "已关"                        /* 舱门已关闭 */
 #define S_DOOR_OPEN              "已开"                        /* 舱门已打开 */
 #define S_DOOR_OPENING           "开盖中"                      /* 舱门正在打开 */

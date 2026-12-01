@@ -4,6 +4,7 @@
 
 /* UTF-8 byte escapes keep string literals compatible with ARMCC 5. */
 #define S_LID                    "\xE7\x9B\x96:"
+#define S_DEVICE_ADDRESS         "\xE8\xAE\xBE\xE5\xA4\x87\xE5\x9C\xB0\xE5\x9D\x80"
 #define S_DOOR_CLOSED            "\xE5\xB7\xB2\xE5\x85\xB3"
 #define S_DOOR_OPEN              "\xE5\xB7\xB2\xE5\xBC\x80"
 #define S_DOOR_OPENING           "\xE5\xBC\x80\xE7\x9B\x96\xE4\xB8\xAD"

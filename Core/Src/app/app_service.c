@@ -1,5 +1,6 @@
 #include "app_service.h"
 #include "bsp_board_io.h"
+#include "protocol_slave.h"
 #include "cmsis_os2.h"
 #include "FreeRTOS.h"
 #include "task.h"
@@ -161,6 +162,7 @@ int app_service_init(void)
 {
     memset(&s_app, 0, sizeof(s_app));
     incubator_model_init(&s_app.run);
+    s_app.device_id = protocol_slave_address();
     s_published = s_app;
     s_commands = xQueueCreate(8, sizeof(app_command_t));
     s_lock = xSemaphoreCreateMutex();
@@ -299,6 +301,7 @@ void app_service_task(void *argument)
         int32_t diff;
         temp_service_snapshot(&s_app.temp);
         s_app.door = motor_get_state();
+        s_app.device_id = protocol_slave_address();
         if(s_app.target_pending && s_app.temp.completed_id == s_pending_id) {
             s_app.target_pending = 0;
             s_app.write_fault = !s_app.temp.write_ok;

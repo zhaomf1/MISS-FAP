@@ -104,6 +104,7 @@ static lv_obj_t *s_time_bar_track, *s_time_bar_fill;
 static lv_obj_t *s_delay_bar_track, *s_delay_bar_fill;
 static lv_obj_t *s_alarm, *s_door, *s_phase, *s_sv;
 static lv_obj_t *s_kt[ACTION_COUNT], *s_kn[ACTION_COUNT];       /* 四个操作卡片的主文字和辅助文字 */
+static lv_obj_t *s_device_value;                                /* 右下角 Modbus 设备地址数值 */
 static lv_obj_t *s_ic_start, *s_ic_clock, *s_ic_stop, *s_ic_door, *s_ic_mute;
 static lv_obj_t *s_ic_up[3], *s_ic_down[3];
 static lv_obj_t *s_focus, *s_digit;
@@ -544,6 +545,21 @@ static void create_action_area(lv_obj_t *screen)
     }
 }
 
+/* 右下角空白区(操作卡第二行下方)显示 Modbus 从站地址: 标题 + 数字。 */
+static void create_device_id_area(lv_obj_t *screen)
+{
+    const int y0 = ACTION_LOW_Y + ACTION_ROW_H;   /* 168: 第二行操作卡之下 */
+    rect(screen, ACTION_LEFT_X, y0, SCREEN_WIDTH - ACTION_LEFT_X,
+         ACTION_ROW_H, PANEL_ALT, 1);
+    /* 标题左对齐，与左侧"延迟低温保存"同一行；数字居中与左侧大数字同一行。 */
+    text(screen, S_DEVICE_ADDRESS, ACTION_LEFT_X + 6,
+         y0 + 12, SCREEN_WIDTH - ACTION_LEFT_X - 12,
+         14, F12, MUTED, LV_TEXT_ALIGN_LEFT);
+    s_device_value = text(screen, "1", ACTION_LEFT_X + 6,
+                          y0 + 30, SCREEN_WIDTH - ACTION_LEFT_X - 12,
+                          32, F28, GREEN, LV_TEXT_ALIGN_CENTER);
+}
+
 /* 初始化页面级样式、字体和各区域控件；保持公共初始化入口不变。 */
 void ui_layout_init(void)
 {
@@ -591,6 +607,7 @@ void ui_layout_init(void)
     create_timing_area(screen);
     create_delay_area(screen);
     create_action_area(screen);
+    create_device_id_area(screen);
     if(!s_ok) return;
 
     focus_update();
@@ -1398,6 +1415,14 @@ static void render_mute_control(void)
     }
 }
 
+/* 刷新右下角 Modbus 从站地址；地址变化时只更新数字。 */
+static void render_device_id(void)
+{
+    char b[8];
+    snprintf(b, sizeof(b), "%u", (unsigned)s_view.device_id);
+    value(s_device_value, b);
+}
+
 /* 图标跟随运行状态及操作可用性着色；焦点选择不改变颜色。 */
 static void render_action_icon_colors(void)
 {
@@ -1525,6 +1550,7 @@ void ui_layout_process(void)
     render_stop_control();
     render_door_control();
     render_mute_control();
+    render_device_id();
     action_icon_visibility();
     render_action_icon_colors();
     refresh_edit_cursor();
