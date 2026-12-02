@@ -551,10 +551,10 @@ static void create_device_id_area(lv_obj_t *screen)
     const int y0 = ACTION_LOW_Y + ACTION_ROW_H;   /* 168: 第二行操作卡之下 */
     rect(screen, ACTION_LEFT_X, y0, SCREEN_WIDTH - ACTION_LEFT_X,
          ACTION_ROW_H, PANEL_ALT, 1);
-    /* 标题左对齐，与左侧"延迟低温保存"同一行；数字居中与左侧大数字同一行。 */
+    /* 标题与数字都居中显示。 */
     text(screen, S_DEVICE_ADDRESS, ACTION_LEFT_X + 6,
          y0 + 12, SCREEN_WIDTH - ACTION_LEFT_X - 12,
-         14, F12, MUTED, LV_TEXT_ALIGN_LEFT);
+         14, F12, MUTED, LV_TEXT_ALIGN_CENTER);
     s_device_value = text(screen, "1", ACTION_LEFT_X + 6,
                           y0 + 30, SCREEN_WIDTH - ACTION_LEFT_X - 12,
                           32, F28, GREEN, LV_TEXT_ALIGN_CENTER);

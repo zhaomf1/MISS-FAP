@@ -14,9 +14,18 @@
 #define PROTOCOL_ADDR_VALID     0xA55Au
 #define PROTOCOL_ADDR_SLOTS     16384u
 
-/* 协议版本字节：保留、主版本、次版本、微版本，即 V1.0.0。 */
-#define PROTOCOL_VERSION_WORD0  0x0001u
-#define PROTOCOL_VERSION_WORD1  0x0000u
+/* 协议版本：主版本.次版本.微版本，各占 1 个字节，例如 V1.0.0。
+ * 需要升级版本时只改下面三个宏(取值 0~255)即可，寄存器值会自动重算。
+ * 寄存器按字节排布(每个寄存器 2 字节, 高字节在前):
+ *   0x0000 = [保留 00][主版本]
+ *   0x0001 = [次版本][微版本]                     */
+#define PROTOCOL_VERSION_MAJOR  0x01u
+#define PROTOCOL_VERSION_MINOR  0x01u
+#define PROTOCOL_VERSION_MICRO  0x00u
+
+#define PROTOCOL_VERSION_WORD0  ((uint16_t)(PROTOCOL_VERSION_MAJOR))
+#define PROTOCOL_VERSION_WORD1  ((uint16_t)((PROTOCOL_VERSION_MINOR << 8) | \
+                                            PROTOCOL_VERSION_MICRO))
 
 /* Modbus 标准异常码。 */
 #define MODBUS_EXCEPTION_FUNCTION 0x01u
